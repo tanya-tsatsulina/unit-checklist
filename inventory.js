@@ -23,6 +23,7 @@ window.INVENTORY = {
         { id: "shoe-rack",   emoji: "👟", title: { ru: "Обувничка",   en: "Shoe rack" } },
         { id: "flower",     emoji: "🌸", title: { ru: "Цветок",     en: "Flower" } },
         { id: "batteries",   emoji: "🔋", img: "img/batteries.jpg", title: { ru: "Батарейки", en: "Batteries" } },
+        { id: "submarine-toy", emoji: "🧸", img: "img/submarine-toy.jpg", title: { ru: "Игрушка", en: "Toy" } },
       ],
     },
   ],
