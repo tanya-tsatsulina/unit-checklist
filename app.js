@@ -321,5 +321,37 @@
   // close dialog by tapping the backdrop
   els.result.addEventListener("click", (e) => { if (e.target === els.result) els.result.close(); });
 
+  // GitHub Pages is static, so check the published files and reload when a deploy changes them.
+  const watchedFiles = ["index.html", "styles.css", "inventory.js", "app.js"];
+  let deployedSnapshot = null;
+  let checkingForUpdates = false;
+
+  async function checkForUpdates() {
+    if (checkingForUpdates || document.visibilityState !== "visible") return;
+    checkingForUpdates = true;
+    try {
+      const files = await Promise.all(watchedFiles.map(async (file) => {
+        const url = new URL(file, location.href);
+        url.searchParams.set("update-check", Date.now().toString());
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) throw new Error("Update check failed");
+        return response.text();
+      }));
+      const snapshot = files.join("\n--- file ---\n");
+      if (deployedSnapshot !== null && snapshot !== deployedSnapshot) {
+        location.reload();
+        return;
+      }
+      deployedSnapshot = snapshot;
+    } catch {
+      // Retry on the next interval when offline or while GitHub Pages is deploying.
+    } finally {
+      checkingForUpdates = false;
+    }
+  }
+
+  checkForUpdates();
+  setInterval(checkForUpdates, 60_000);
+
   loadApartment();
 })();
