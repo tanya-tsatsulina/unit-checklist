@@ -21,6 +21,7 @@ window.INVENTORY = {
         { id: "tv",          emoji: "📺", title: { ru: "Телевизор",   en: "TV" } },
         { id: "rug",         emoji: "🧞", title: { ru: "Ковёр",       en: "Rug" } },
         { id: "shoe-rack",   emoji: "👟", title: { ru: "Обувничка",   en: "Shoe rack" } },
+        { id: "flower",     emoji: "🌸", title: { ru: "Цветок",     en: "Flower" } },
       ],
     },
   ],
